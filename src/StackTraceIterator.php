@@ -1,7 +1,7 @@
 <?php /** @noinspection PhpUnused */
 
 /**
- * Volcanus libraries for PHP 8.1~
+ * Volcanus libraries for PHP 8.3~
  *
  * @copyright k-holy <k.holy74@gmail.com>
  * @license The MIT License (MIT)
@@ -20,7 +20,7 @@ class StackTraceIterator implements \Iterator, \Countable
     /**
      * @var array スタックトレース
      */
-    private array $stackTrace;
+    private array $stackTrace = [];
 
     /**
      * @var TraceFormatterInterface トレースフォーマッタ
@@ -30,7 +30,7 @@ class StackTraceIterator implements \Iterator, \Countable
     /**
      * @var int 現在のイテレーション位置
      */
-    private int $position;
+    private int $position = 0;
 
     /**
      * コンストラクタ

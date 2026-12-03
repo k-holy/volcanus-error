@@ -1,6 +1,6 @@
 <?php
 /**
- * Volcanus libraries for PHP 8.1~
+ * Volcanus libraries for PHP 8.3~
  *
  * @copyright k-holy <k.holy74@gmail.com>
  * @license The MIT License (MIT)
@@ -500,7 +500,8 @@ class ErrorHandler
      */
     private function escapeHtml(string $var): string
     {
-        return htmlspecialchars($var, ENT_QUOTES, $this->getOption('output_encoding'));
+        // 不正なバイト列を含む場合も空文字にならないよう、ENT_SUBSTITUTE で置換文字に変換する
+        return htmlspecialchars($var, ENT_QUOTES | ENT_SUBSTITUTE, $this->getOption('output_encoding'));
     }
 
     /**
@@ -565,6 +566,10 @@ class ErrorHandler
             $this->handleException($error);
         } else {
             $args = func_get_args();
+            if (count($args) < 4) {
+                throw new \InvalidArgumentException(
+                    'The error handler requires 4 arguments ($errno, $errstr, $errfile, $errline).');
+            }
             $this->handleError($args[0], $args[1], $args[2], $args[3]);
         }
     }

@@ -108,6 +108,12 @@
     throw new HttpException('Invalid Parameter', 400);
 ```
 
+## セキュリティ上の注意
+
+* 既定ではすべてのエラーレベルでエラーメッセージ表示関数が実行され（`display_level` = `ErrorHandler::LEVEL_ALL`）、メッセージにはファイルのパスやスタックトレース（関数の引数を含む）が含まれます。本番環境では `display_level` に `ErrorHandler::LEVEL_NONE` を指定し、エラー内容は画面に表示せずログにのみ出力してください。
+* パスワードなどの秘密の値を受け取る引数には `#[\SensitiveParameter]` 属性を付けてください。スタックトレース上では値の代わりに `Object(SensitiveParameterValue)` と表示されます。
+* デフォルトのエラーメッセージ表示関数は、`display_html` が有効な場合にメッセージを HTML エスケープして出力します（`output_encoding` として不正なバイト列は置換文字に変換されます）。ユーザー定義のエラーメッセージ表示関数やエラー画面遷移関数で HTML を出力する場合は、利用者自身でエスケープしてください。
+
 ## 対応環境
 
-* PHP 8.1以降
+* PHP 8.3以降

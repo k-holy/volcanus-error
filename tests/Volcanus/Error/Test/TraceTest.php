@@ -1,6 +1,6 @@
 <?php
 /**
- * Volcanus libraries for PHP 8.1~
+ * Volcanus libraries for PHP 8.3~
  *
  * @copyright k-holy <k.holy74@gmail.com>
  * @license The MIT License (MIT)
@@ -58,7 +58,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatLocation')
-            ->will($this->returnValue('LOCATION'));
+            ->willReturn('LOCATION');
 
         $trace = new Trace($formatter, $source);
 
@@ -73,7 +73,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatLocation')
-            ->will($this->returnValue('LOCATION'));
+            ->willReturn('LOCATION');
 
         $trace = new Trace($formatter, $source);
 
@@ -106,7 +106,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatFunction')
-            ->will($this->returnValue('FUNCTION'));
+            ->willReturn('FUNCTION');
 
         $trace = new Trace($formatter, $source);
 
@@ -121,7 +121,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatFunction')
-            ->will($this->returnValue('FUNCTION'));
+            ->willReturn('FUNCTION');
 
         $trace = new Trace($formatter, $source);
 
@@ -150,7 +150,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatArguments')
-            ->will($this->returnValue('ARGUMENT'));
+            ->willReturn('ARGUMENT');
 
         $trace = new Trace($formatter, $source);
 
@@ -165,7 +165,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatArguments')
-            ->will($this->returnValue('ARGUMENT'));
+            ->willReturn('ARGUMENT');
 
         $trace = new Trace($formatter, $source);
 
@@ -180,15 +180,15 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatLocation')
-            ->will($this->returnValue('LOCATION'));
+            ->willReturn('LOCATION');
 
         $formatter->expects($this->once())
             ->method('formatFunction')
-            ->will($this->returnValue('FUNCTION'));
+            ->willReturn('FUNCTION');
 
         $formatter->expects($this->once())
             ->method('formatArguments')
-            ->will($this->returnValue('ARGUMENT'));
+            ->willReturn('ARGUMENT');
 
         $trace = new Trace($formatter, $source);
         $array = $trace->toArray();
@@ -212,7 +212,7 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('format')
-            ->will($this->returnValue('formattedSource'));
+            ->willReturn('formattedSource');
 
         $trace = new Trace($formatter, $source);
 
@@ -334,15 +334,15 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->any())
             ->method('formatLocation')
-            ->will($this->returnValue('LOCATION'));
+            ->willReturn('LOCATION');
 
         $formatter->expects($this->any())
             ->method('formatFunction')
-            ->will($this->returnValue('FUNCTION'));
+            ->willReturn('FUNCTION');
 
         $formatter->expects($this->any())
             ->method('formatArguments')
-            ->will($this->returnValue('ARGUMENT'));
+            ->willReturn('ARGUMENT');
 
         $trace = new Trace($formatter, $source);
         $cloned = clone $trace;
@@ -361,15 +361,15 @@ class TraceTest extends TestCase
         $formatter = $this->createMock(TraceFormatterInterface::class);
         $formatter->expects($this->once())
             ->method('formatLocation')
-            ->will($this->returnValue('LOCATION'));
+            ->willReturn('LOCATION');
 
         $formatter->expects($this->once())
             ->method('formatFunction')
-            ->will($this->returnValue('FUNCTION'));
+            ->willReturn('FUNCTION');
 
         $formatter->expects($this->once())
             ->method('formatArguments')
-            ->will($this->returnValue('ARGUMENT'));
+            ->willReturn('ARGUMENT');
 
         $trace = new Trace($formatter, $source);
         $deserialized = unserialize(serialize($trace));
