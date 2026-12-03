@@ -1,6 +1,6 @@
 <?php
 /**
- * Volcanus libraries for PHP 8.1~
+ * Volcanus libraries for PHP 8.3~
  *
  * @copyright k-holy <k.holy74@gmail.com>
  * @license The MIT License (MIT)
@@ -469,6 +469,38 @@ class ErrorHandlerTest extends TestCase
         return function ($message) {
             echo $message;
         };
+    }
+
+    public function testDisplayHtmlEscapesMessage()
+    {
+        $errorHandler = new ErrorHandler([
+            'output_encoding' => 'UTF-8',
+            'display_html' => true,
+        ]);
+        ob_start();
+        $errorHandler->display('<script>alert("x")</script>');
+        $output = ob_get_clean();
+        $this->assertStringNotContainsString('<script>', $output);
+        $this->assertStringContainsString('&lt;script&gt;', $output);
+    }
+
+    public function testDisplayHtmlWithInvalidByteSequenceIsNotEmpty()
+    {
+        $errorHandler = new ErrorHandler([
+            'output_encoding' => 'UTF-8',
+            'display_html' => true,
+        ]);
+        ob_start();
+        $errorHandler->display("<b>invalid \xff byte</b>");
+        $output = ob_get_clean();
+        $this->assertStringContainsString("&lt;b&gt;invalid \u{FFFD} byte&lt;/b&gt;", $output);
+    }
+
+    public function testInvokeWithInsufficientArgumentsRaiseInvalidArgumentException()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $errorHandler = new ErrorHandler();
+        $errorHandler(E_USER_WARNING, 'message');
     }
 
 }
